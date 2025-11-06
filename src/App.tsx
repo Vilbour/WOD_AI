@@ -220,11 +220,11 @@ const twoSplitProgram: ProgramDefinition = (() => {
     { name: "Toes-to-bar / Hanging leg raise", sets: 3, reps: "15–20" },
   ];
 
-  const warmups = {
+  const warmups: Record<"push" | "pull" | "optional", string[]> = {
     push: ["Kevyt soutu/pyörä 5 min", "Olkapään aktivointi kumpparilla", "Lonkan avaukset ja kevyet kyykyt"],
     pull: ["Soutuergometri 5 min", "Lat aktivointi (band pull-apart)", "Takareisi- ja pakara-aktivointi"],
     optional: ["Nivelten liikkuvuusrutiini", "Kevyt kyykky- tai vetotekniikka", "Lyhyt sykealue 2 cardio"],
-  } as const;
+  };
 
   const benchPlan: Scheme[][] = [
     [pct(70, 4, 5)],
@@ -636,7 +636,7 @@ export default function App() {
       <RestTimerBadge timer={timer} />
 
       <div className="max-w-5xl mx-auto p-4 sm:p-6 space-y-4">
-        <Header />
+        <Header program={program} />
 
         {/* Tabs */}
         <div className="flex gap-2">
